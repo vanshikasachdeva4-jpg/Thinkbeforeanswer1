@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Relationship Challenge</title>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+margin-top:80px;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+margin:10px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+#score{
+margin-top:20px;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Relationship Challenge ❤️</h1>
+
+<p id="q">Press Start to begin</p>
+
+<div id="buttons">
+<button onclick="next()">Start</button>
+</div>
+
+<p id="score"></p>
+
+<script>
+
+let step=0
+let points=0
+
+function next(){
+
+step++
+
+if(step==1){
+
+q.innerHTML="What should a good boyfriend do?"
+
+buttons.innerHTML=
+"<button onclick='right()'>Make her smile</button>\
+<button onclick='wrong()'>Ignore messages</button>"
+
+}
+
+else if(step==2){
+
+q.innerHTML="If she steals your food?"
+
+buttons.innerHTML=
+"<button onclick='right()'>Let her take it</button>\
+<button onclick='wrong()'>Fight for it</button>"
+
+}
+
+else if(step==3){
+
+q.innerHTML="She is angry. What do you do?"
+
+buttons.innerHTML=
+"<button onclick='right()'>Say sorry</button>\
+<button onclick='wrong()'>Run away</button>"
+
+}
+
+else if(step==4){
+
+q.innerHTML="Final Question: Would you go on a date with her?"
+
+buttons.innerHTML=
+"<button onclick='right()'>Yes</button>\
+<button onclick='wrong()'>Maybe later</button>"
+
+}
+
+else{
+
+result()
+
+}
+
+}
+
+function right(){
+
+points++
+
+score.innerHTML="Score: "+points
+
+next()
+
+}
+
+function wrong(){
+
+alert("Wrong answer 😏 Think again!")
+
+score.innerHTML="Score: "+points
+
+}
+
+function result(){
+
+document.body.innerHTML=
+"<h1>Game Finished ❤️</h1>\
+<h2>Your Score: "+points+"/4</h2>\
+<p>Result: You are officially her favorite person 😌</p>"
+
+}
+
+</script>
+
+</body>
+</html>
